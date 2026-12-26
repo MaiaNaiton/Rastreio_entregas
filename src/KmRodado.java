@@ -2,7 +2,6 @@ public class KmRodado {
     //Atributos
 
     private double saldoTurno, valorAbastecido, kmIni, kmFim;
-    private int numRotas;
     private boolean abasteceu;
 
     //Métodos construtor
@@ -32,12 +31,6 @@ public class KmRodado {
     }
     public void setValorAbastecido(double valorAbastecido){
         this.valorAbastecido = valorAbastecido;
-    }
-    public int getNumRotas(){
-        return numRotas;
-    }
-    public void setNumRotas(int numRotas){
-        this.numRotas = numRotas;
     }
     public boolean isAbasteceu(){
         return abasteceu;
