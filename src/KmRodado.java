@@ -2,7 +2,6 @@ public class KmRodado {
     //Atributos
 
     private double saldoTurno, valorAbastecido, kmIni, kmFim;
-    private boolean abasteceu;
 
     //Métodos construtor
     public KmRodado(){}
@@ -32,13 +31,6 @@ public class KmRodado {
     public void setValorAbastecido(double valorAbastecido){
         this.valorAbastecido = valorAbastecido;
     }
-    public boolean isAbasteceu(){
-        return abasteceu;
-    }
-    public void setAbasteceu(boolean abasteceu){
-        this.abasteceu = abasteceu;
-    }
-
 
     //Funções
     public double calcularKmRodado(){
@@ -48,10 +40,11 @@ public class KmRodado {
         return this.saldoTurno / calcularKmRodado();
     }
     public double calcularLucro(){
-        if(this.abasteceu == true){
-           return  this.saldoTurno - this.valorAbastecido;
+        if(this.valorAbastecido <= 0){
+            return this.saldoTurno;
         }
         else{
+            this.saldoTurno -= this.valorAbastecido;
             return this.saldoTurno;
         }
     }
