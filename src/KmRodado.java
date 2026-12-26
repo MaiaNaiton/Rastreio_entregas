@@ -1,34 +1,24 @@
 public class KmRodado {
     //Atributos
-    private float kmIni, kmFim, rodou;
-    private double saldoTurno, kmRodado, valorAbastecido;
+
+    private double saldoTurno, valorAbastecido, kmIni, kmFim;
     private int numRotas;
     private boolean abasteceu;
 
     //Métodos construtor
-    public KmRodado(float kmIni, float kmFim, float rodou, double saldoTurno, 
-        double valorAbastecido, double kmRodado, int numRotas, boolean abasteceu){
-            this.kmIni = kmIni;
-            this.kmFim = kmFim;
-            this.saldoTurno = saldoTurno;
-            this.valorAbastecido = valorAbastecido;
-            this.numRotas = numRotas;
-            this.abasteceu = abasteceu;
-            this.rodou = rodou;
-            this.kmRodado = kmRodado;
-    }
+    public KmRodado(){}
 
     //Métodos; liberação de acesso de leitura e modificação dos atributos.
-    public float getKmIni(){
+    public double getKmIni(){
         return kmIni;
     }
-    public void setKmini(float kmIni){
+    public void setKmIni(double kmIni){
         this.kmIni = kmIni;
     }
-    public float getKmFim(){
+    public double getKmFim(){
         return kmFim;
     }
-    public void setKmFim(float kmFim){
+    public void setKmFim(double kmFim){
         this.kmFim = kmFim;
     }
     public double getSaldoTurno(){
@@ -49,45 +39,28 @@ public class KmRodado {
     public void setNumRotas(int numRotas){
         this.numRotas = numRotas;
     }
-    public boolean getAbasteceu(){
+    public boolean isAbasteceu(){
         return abasteceu;
     }
     public void setAbasteceu(boolean abasteceu){
         this.abasteceu = abasteceu;
     }
-    public float getRodou(){
-        return rodou;
-    }
-    public void setRodou(float rodou){
-        this.rodou = rodou;
-    }
-    public double getKmRodado(){
-        return kmRodado;
-    }
-    public void setKmRodado(double kmRodado){
-        this.kmRodado = kmRodado;
-    }
+
 
     //Funções
-    public void relatorio(){
-        this.rodou = this.kmFim - this.kmIni;
-        this.kmRodado = this.saldoTurno / this.rodou;
-
-        System.out.println("Rodou: "+this.rodou+" Km");
-        System.out.printf("Cada Km valeu R$: %.2f%n",this.kmRodado);
+    public double calcularKmRodado(){
+        return this.kmFim - this.kmIni;
+    }
+    public double calcularValorPorKm(){
+        return this.saldoTurno / calcularKmRodado();
+    }
+    public double calcularLucro(){
         if(this.abasteceu == true){
-            this.saldoTurno -= this.valorAbastecido;
-            System.out.println("Valor final R$: "+this.saldoTurno);
+           return  this.saldoTurno - this.valorAbastecido;
         }
         else{
-            System.out.println("Valor final R$: "+this.saldoTurno);
+            return this.saldoTurno;
         }
-
     }
-
-    /*
-    public void abastecer(){
-        this.saldoTurno -= this.valorAbastecido;
-    }*/
 
 }

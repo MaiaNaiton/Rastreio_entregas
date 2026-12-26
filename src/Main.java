@@ -2,39 +2,55 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args){
-        KmRodado KR1 = new KmRodado(0, 0, 0, 0, 0, 0, 0, false);
+        KmRodado turno = new KmRodado();
         var capture = new Scanner(System.in);
 
-        //Simulação de entrada de dados do usuário.
-        System.out.println("\nInformações para processamento...");
-        System.out.print("Km incial: ");
-        KR1.setKmini(capture.nextFloat());
-        System.out.print("Km final:");
-        KR1.setKmFim(capture.nextFloat());
-
-        //Validação de entrada: impede que um valor do kmFinal seja menor.
-        if(KR1.getKmIni() > KR1.getKmFim()){
-            System.out.println("Inválido: Km inicial não pode ser maior que o final!");
+        //Simulando a coleta de dados do usuário.
+        System.out.print("Digite o km inicial: ");
+        turno.setKmIni(capture.nextDouble());
+        System.out.print("Digite o km final: ");
+        turno.setKmFim(capture.nextDouble());
+        
+        if(turno.getKmIni() < 0 || turno.getKmIni() >= turno.getKmFim()){
+            System.out.println("erro!");
         }
         else{
-            System.out.print("Saldo do período R$: ");
-            KR1.setSaldoTurno(capture.nextDouble());
+            System.out.print("Saldo do turno R$: ");
+            turno.setSaldoTurno(capture.nextDouble());
+            if(turno.getSaldoTurno() < 0){
+                System.out.println("Erro, valor inválido");
 
-            //Validando abastecimento.
-            System.out.print("Houve abastecimento[S/N]: ");
-            var seAbastaceu = capture.next();
-            if(!seAbastaceu.equalsIgnoreCase("s") && !seAbastaceu.equalsIgnoreCase("n")){
-                System.out.println("Opção inválida");
+                capture.close();
+                return;
             }
-            else if(seAbastaceu.equalsIgnoreCase("s")){
-                KR1.setAbasteceu(true);
-                System.out.println("Valor do abastecimento R$: ");
-                KR1.setValorAbastecido(capture.nextDouble());
+
+            //Validação de abastecimento
+            System.out.print("Abasteceu[s/n]: ");
+            var abasteceu = capture.next();
+            if(!abasteceu.equalsIgnoreCase("s") && !abasteceu.equalsIgnoreCase("n")){
+                turno.setAbasteceu(false);
+                System.out.println("Opção inválida, tente novamente.");   
             }
             else{
-                KR1.setAbasteceu(false);
+                if(abasteceu.equalsIgnoreCase("s")){
+                    turno.setAbasteceu(true);
+                    System.out.print("Valor do abastecimento R$: ");
+                    turno.setValorAbastecido(capture.nextDouble());
+                    if(turno.getValorAbastecido() < 0){
+                        System.out.println("Erro, valor inválido");
+
+                        capture.close();
+                        return;
+                    }
+                }
+                if(turno.isAbasteceu()){
+                    System.out.printf("Abasteceu R$: %.2f%n", turno.getValorAbastecido());
+                }
+                
+                System.out.printf("Rodou %.2f Km%n", turno.calcularKmRodado());
+                System.out.printf("Ganhos por Km R$: %.2f%n", turno.calcularValorPorKm());
+                System.out.printf("Lucro líquido R$: %.2f%n", turno.calcularLucro());
             }
-            KR1.relatorio();
         }
         capture.close();
     }
