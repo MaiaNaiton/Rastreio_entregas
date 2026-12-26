@@ -40,13 +40,7 @@ public class KmRodado {
         return this.saldoTurno / calcularKmRodado();
     }
     public double calcularLucro(){
-        if(this.valorAbastecido <= 0){
-            return this.saldoTurno;
-        }
-        else{
-            this.saldoTurno -= this.valorAbastecido;
-            return this.saldoTurno;
-        }
+        return this.saldoTurno - this.valorAbastecido;
     }
 
 }
